@@ -112,7 +112,7 @@ $products = [
                             <a class="nav-link" href="login.php">Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="card.php">
+                            <a class="nav-link" href="cart.php">
                                 🛒 Cart
                                 <span class="badge bg-danger" id="cartCount">
                                     0

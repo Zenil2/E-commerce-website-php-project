@@ -26,7 +26,8 @@ if (!$result) {
 $totalProducts = mysqli_num_rows($result);
 
 // Helper for safe HTML output
-function e($value) {
+function e($value)
+{
     return htmlspecialchars(
         (string)($value ?? ''),
         ENT_QUOTES,
@@ -47,8 +48,7 @@ function e($value) {
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
 
     <style>
         body {
@@ -121,8 +121,7 @@ function e($value) {
                                 <img
                                     src="<?= e($imageUrl) ?>"
                                     class="card-img-top product-image"
-                                    alt="<?= e($row['name']) ?>"
-                                >
+                                    alt="<?= e($row['name']) ?>">
 
                             <?php else: ?>
 
@@ -166,17 +165,13 @@ function e($value) {
                                     Stock: <?= (int)$row['stock'] ?>
                                 </p>
 
-                                    <a href="product_details.php?id=<?= (int)$row['id'] ?>"
+                                <a href="product_details.php?id=<?= (int)$row['id'] ?>"
                                     class="btn btn-primary w-100">
                                     View Details
-                                    </a>
-
+                                </a>
                             </div>
-
                         </div>
-
                     </div>
-
                 <?php endwhile; ?>
 
             </div>
@@ -199,4 +194,5 @@ function e($value) {
     </script>
 
 </body>
+
 </html>

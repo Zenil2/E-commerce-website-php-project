@@ -43,7 +43,7 @@ mysqli_stmt_close($statement);
 
 if (!$product) {
     http_response_code(400);
-    exit("Product not found or unavilable");
+    exit("Product not found or unavailable");
 }
 
 $finalPrice = calculateDiscountedPrice($product['price'], $product['discount']);
@@ -132,7 +132,7 @@ $imageUrl = !empty($imageFilename) && is_file($imageFile) ? 'uploads/products/' 
                     <div class="mb-3">
                         <label for="quantity" class="form-label">Quantity</label>
                         <input type="number" class="form-label" name="quantity" id="quantity" value="1" min="1" max="<?= (int)$product['stock'] ?>" required
-                        <?= (int)$product['stock'] < 1 ? 'disabled' : '' ?>
+                        <?= (int)$product['stock'] < 1 ? 'disable' : '' ?>
                             style="max-width: 120px;">
                     </div>
                     <!-- ADD TO CART -->

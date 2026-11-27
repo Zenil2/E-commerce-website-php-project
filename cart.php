@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/function.php';
 require_once __DIR__ . '/includes/cart_functions.php';
@@ -34,7 +35,7 @@ foreach ($cart as $productId => $quantity) {
     //Remove products that are deleted or inactive.
 
     if (!$product) {
-        unset($_SERVER['cart'][$productId]);
+        unset($_SESSION['cart'][$productId]);
         continue;
     }
 

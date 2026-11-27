@@ -8,7 +8,7 @@
         exit("Method not allowed.");
     }
 
-    if(!cart_csrf_token()){
+    if(!cart_verify_csrf()){
         http_response_code(403);
         exit("Invalid security token.");
     }

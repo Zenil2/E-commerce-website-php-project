@@ -5,10 +5,12 @@ ini_set('display_errors', '1');
 
 require_once './config/database.php';
 require_once './includes/function.php';
+require_once './includes/cart_functions.php';
+require_once './includes/navbar.php';
 
 // Fetch products with their category names
 $sql = "
-    SELECT
+    SELECT  
         p.*,
         c.name AS category_name
     FROM products AS p
@@ -78,7 +80,9 @@ function e($value)
 </head>
 
 <body>
-
+        <header>
+            <?php require_once './includes/function.php'; ?>
+        </header>
     <main class="container py-5">
 
         <div class="d-flex justify-content-between align-items-center mb-4">

@@ -130,20 +130,20 @@ foreach ($cart as $productId => $quantity) {
                     <div class="card-body">
                         <div class="mb-3">
                             <label for="shipping_address" class="form-label">House / Street Address *</label>
-                            <textarea class="form-control" id="shipping_address" name="shiping_address" rows="3" placeholder="Enter house number, street, area...." autocomplete="street-address" required></textarea>
+                            <textarea class="form-control" id="shipping_address" name="shipping_address" rows="3" placeholder="Enter house number, street, area...." autocomplete="street-address" required></textarea>
                         </div>
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label for="form-label" for="shipping_city">City *</label>
-                                <input type="text" class="form-control" id="shipping_city" name="shipping_city" placeholder="Enter City" maxlength="100" autocomplete="addres-level2" required>
+                                <label class="form-label" for="shipping_city">City *</label>
+                                <input type="text" class="form-control" id="shipping_city" name="shipping_city" placeholder="Enter City" maxlength="100" autocomplete="address-level2" required>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label for="form-label" for="shipping_state">State *</label>
-                                <input type="text" class="form-control" id="shipping_state" name="shipping_state" placeholder="Enter State" maxlength="100" autocomplete="addres-level" required>
+                                <label class="form-label" for="shipping_state">State *</label>
+                                <input type="text" class="form-control" id="shipping_state" name="shipping_state" placeholder="Enter State" maxlength="100" autocomplete="address-level" required>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label for="form-label" for="shipping_pincode">PIN Code *</label>
-                                <input type="text" class="form-control" id="shipping_pincode" name="shipping_pincode" placeholder="6-digit PIN code" maxlength="0" autocomplete="postal-code" required>
+                                <label class="form-label" for="shipping_pincode">PIN Code *</label>
+                                <input type="text" class="form-control" id="shipping_pincode" name="shipping_pincode" placeholder="6-digit PIN code" maxlength="6" autocomplete="postal-code" required>
                             </div>
                         </div>
                     </div>
@@ -198,7 +198,7 @@ foreach ($cart as $productId => $quantity) {
                                 <span>Shipping</span>
                                 <strong>₹0.00</strong>
                             </div>
-                            <div class="d=flex justify-content-between mb-2">
+                            <div class="d-flex justify-content-between mb-2">
                                 <h5>Grand Total</h5>
                                 <h5 class="text-success">
                                     ₹<?= number_format($subtotal, 2) ?>

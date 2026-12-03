@@ -70,7 +70,7 @@ if ($searchTerm !== '') {
                     OR c.name LIKE ?
                     )";
 }
-$productSQL .= "ORDER BY p.id DESC LIMIT 8";
+$productSQL .= " ORDER BY p.id DESC LIMIT 8";
 
 $productStmt = mysqli_prepare($conn, $productSQL);
 

@@ -1,6 +1,7 @@
 <?php
     require_once './includes/cart_functions.php';
     require_once './includes/function.php';
+    require_once './includes/auth_function.php';
 
 $currentPage = basename($_SERVER['PHP_SELF']);
 $storename = "Online E-commerce Website";
@@ -42,6 +43,17 @@ $storename = "Online E-commerce Website";
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="login.php">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <?php if(is_logged_in()): ?>
+                                <form method="POST" action="logout.php">
+                                    <input type="hidden"
+                                    name="csrf_token"
+                                    value="<?= htmlspecialchars(cart_csrf_token()) ?>">
+                                    <button type="submit" class="btn btn-danger">Logout</button>
+                                </form>
+                                <?php endif; ?>
+
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="cart.php">

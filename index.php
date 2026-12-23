@@ -5,6 +5,7 @@
 require_once './config/database.php';
 require_once './includes/function.php';
 require_once './includes/cart_functions.php';
+require_once './includes/navbar.php';
 
 $storename = "Online E-commerce Website";
 
@@ -143,10 +144,6 @@ $pageTitle = $storename . ' | Shop Online';
 </head>
 
 <body>
-    <header>
-        <?php require_once __DIR__ . '/includes/navbar.php'; ?>
-    </header>
-
     <main>
         <section class="hero">
             <div class="container">

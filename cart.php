@@ -167,9 +167,11 @@ foreach ($cart as $productId => $quantity) {
                     <div class="text-end">
                         <h4>Subtotal: ₹<?= number_format($subtotal, 2) ?></h4>
                         <button type="submit" class="btn btn-primary">Update Cart</button>
+                        <a href="checkout.php" class="btn btn-success">Checkout</a>
                     </div>
                 </div>
             </form>
+            
             <!--Individual remove forms -->
             <?php foreach ($cartProducts as $item): ?>
                 <form action="remove-from-cart.php" id="remove-<?= (int)$item['id'] ?>" method="post">

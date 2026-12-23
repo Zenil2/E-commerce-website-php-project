@@ -2,6 +2,7 @@
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/function.php';
 require_once __DIR__ . '/includes/cart_functions.php';
+require_once __DIR__ . '/includes/auth_function.php';
 
 // Retrieve cart from session
 
@@ -10,7 +11,9 @@ $cart = $_SESSION['cart'] ?? [];
 //Retrieve if cart is empty
 if (empty($cart)) {
     header("Location: cart.php");
+    exit;
 }
+$user_id = current_user_id();
 
 //Intialize checkout variable
 
@@ -222,6 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'quantity' => $quantity,
                     'line_total' => $lineTotal
                 ];
+            }
 
                 if(empty($orderItems)) {
                     throw new DomainException("Your cart does not contain any avilable products.");
@@ -249,6 +253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $orderStatement = mysqli_prepare(
                     $conn,
                     "INSERT INTO orders (
+                    user_id,
                     order_number,
                     customer_name,
                     customer_email,
@@ -264,14 +269,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     payment_method,
                     payment_status,
                     order_status
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
                 );
 
                 $paymentStatus = 'pending';
                 $orderStatus = 'pending';
 
                 mysqli_stmt_bind_param($orderStatement,
-                "isssssssddddsss",
+                "issssssssddddsss",
+                $user_id,
                 $orderNumber,
                 $name,
                 $email,
@@ -373,9 +379,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 //Redirect after successful order.
                 header("Location: order-success.php");
                 exit; 
-
-            }
-        } catch (DomainException $e) {
+            }catch (DomainException $e) {
 
             //roll back if a business validation fails.
             mysqli_rollback($conn);

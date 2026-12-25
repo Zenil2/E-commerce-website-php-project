@@ -104,7 +104,7 @@ function orderDetailsStatusClass(string $status): string
                     Order #<?= htmlspecialchars($order['order_number'], ENT_QUOTES, 'UTF-8') ?>
                 </p>
             </div>
-            <a href="myorders.php" class="btn btn-outline-secondary">Back to My orders</a>
+            <a href="my-orders.php" class="btn btn-outline-secondary">Back to My orders</a>
         </div>
         <!-- ORDER INFORAMTION-->
         <div class="card shadow-sm mb-4">
@@ -256,7 +256,7 @@ function orderDetailsStatusClass(string $status): string
             </div>
         </div>
      </div>
-        <a href="myorders.php" class="btn btn-primary">Back to My Order</a>
+        <a href="my-orders.php" class="btn btn-primary">Back to My Order</a>
     </div>
 
     <!-- Bootstrap JavaScript Bundle (includes Popper) -->

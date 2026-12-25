@@ -20,6 +20,9 @@ $user_id = current_user_id();
 $cartProducts = [];
 $subtotal = 0;
 
+//Intialize chechkout variable
+//$customerDefaults = 
+
 //Retrieve products from database.
 foreach ($cart as $productId => $quantity) {
     $productId = (int)$productId;
